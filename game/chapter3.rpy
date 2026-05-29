@@ -14,9 +14,8 @@ default boss_attempts_c3 = 0
 define k  = Character("Kreswara",  color="#5bc8ff")
 define a  = Character("AS-LEEN",   color="#c3b1e1")
 define sk = Character("Sengkuni",  color="#9933ff")
-define nr = Character(None, what_style="centered_text")
 
-## ── Sprite ──────────────────────────────────────────────────
+## ── ekspresi karakter ──────────────────────────────────────────────────
 image k_normal:
     im.Scale("images/kreswara/kreswara_normal.png", 750, 1500)
 image k_smile:
@@ -36,27 +35,28 @@ image a_smile:
     im.Scale("images/asleen/asleen_smile.png", 850, 1600)
 image a_talk:
     im.Scale("images/asleen/asleen_talk.png", 850, 1600)
-image a_nod:
-    im.Scale("images/asleen/asleen_nod.png", 850, 1600)
 image a_poisoned:
     im.Scale("images/asleen/asleen_poisoned.png", 850, 1600)
 image a_poisoned_talk:
     im.Scale("images/asleen/asleen_poisoned_talk.png", 850, 1600)
-image a_poisoned_smile:
-    im.Scale("images/asleen/kena_poisoned_smile.png", 850, 1600)
 
 image sk_normal:
-    im.Scale("images/BOSS/Sengkuni/Sengkuni_normal.png", 750, 1600)
+    im.Scale("images/BOSS/Sengkuni/sengkuni_normal.png", 750, 1600)
 image sk_talk:
-    im.Scale("images/BOSS/Sengkuni/Sengkuni_talk.png", 750, 1600)
+    im.Scale("images/BOSS/Sengkuni/sengkuni_talk.png", 750, 1600)
 
-## ── Background Umum (tampilkan karakter) ────────────────────
-image bg_pembuka      = im.Scale("images/BG/bakcground utama _pembuka .png", 1920, 1080)
-image bg_desa_retak        = im.Scale("images/BG/desa digital + anomaly dengan retakan nuansa biru di langit .png", 1920, 1080)
-image bg_dimensi_lain      = im.Scale("images/BG/panggung wayang + dimensi lain .png", 1920, 1080)
-image bg_black_and_white   = im.Scale("images/BG/black and white version .png", 1920, 1080)
+## ── Background Umum
+image bg_black_white              = im.Scale("images/BG/black and white version .png", 1920, 1080)
+image bg_panggung_dimensi_lain    = im.Scale("images/BG/panggung wayang + dimensi lain .png", 1920, 1080)
 
-## ── Background Khusus Chapter 3 (TIDAK tampilkan karakter) ──
+## ── Background Baru Chapter 3 (images/BG/chapter 3/) ────────
+image bg_c3_new_kamboja        = im.Scale("images/BG/chapter 3/bg ruangan buntu bunga kamboja .png", 1920, 1080)
+image bg_c3_new_lorong_pintu   = im.Scale("images/BG/chapter 3/pintu terbuka lebar .png", 1920, 1080)
+image bg_c3_new_lawan_sengkuni = im.Scale("images/BG/chapter 3/bg polos wara bertemu dan melawan sengkuni .png", 1920, 1080)
+image bg_c3_new_asleen_racun   = im.Scale("images/BG/chapter 3/bg ketika as-leen kena racun .png", 1920, 1080)
+image bg_c3_new_topang_asleen  = im.Scale("images/BG/chapter 3/bg polos menopang tubuh as-leen .png", 1920, 1080)
+
+## ── Background Khusus Chapter 3 (images/background khusus chapter3/) ──
 image bg_c3_roh_kamboja    = im.Scale("images/background khusus chapter3/kreswara berada di ruangan buntu dan melihat beberapa roh data kecil dengan lantai bunga kamboja .png", 1920, 1080)
 image bg_c3_lorong_pintu   = im.Scale("images/background khusus chapter3/kreswara dan as-leen berjalan menyusuri lorong hingga diujung bertemu pintu besar yang sudah terbuka lebar.png", 1920, 1080)
 image bg_c3_jarum_retak    = im.Scale("images/background khusus chapter3/setelah masuk dinding ruangan tibatiba retak ribuan jarum melesat seperti hujan pecahan kaca.png", 1920, 1080)
@@ -74,42 +74,6 @@ image bg_c3_topang_asleen  = im.Scale("images/background khusus chapter3/Kreswar
 image effect_1 = Movie(play="images/EFFECT/1.webm", loop=True, size=(1920, 3413))
 image effect_3 = Movie(play="images/EFFECT/3.webm", loop=True, size=(1920, 3413))
 image effect_8 = Movie(play="images/EFFECT/8.webm", loop=True, size=(1920, 3413))
-
-## ── Transform ───────────────────────────────────────────────
-transform getar:
-    linear 0.05 xoffset 6
-    linear 0.05 xoffset -6
-    repeat 6
-
-transform lompat_kaget:
-    yoffset 30 alpha 0.0
-    linear 0.2 yoffset 0 alpha 1.0
-
-transform napas_berat:
-    yoffset 0
-    linear 1.2 yoffset -8
-    linear 1.2 yoffset 0
-    repeat
-
-transform efek_kedip_radar:
-    alpha 0.0
-    linear 0.3 alpha 1.0
-    linear 0.3 alpha 0.0
-    repeat
-
-transform efek_kedip_state:
-    alpha 0.0
-    linear 0.3 alpha 1.0
-    linear 0.3 alpha 0.0
-    repeat
-
-transform kalah_fadein:
-    alpha 0.0 yoffset 40
-    linear 0.6 alpha 1.0 yoffset 0
-
-transform kalah_title_in:
-    alpha 0.0 yoffset -20
-    linear 0.5 alpha 1.0 yoffset 0
 
 ## ── Screen UI ────────────────────────────────────────────────
 
@@ -227,7 +191,7 @@ screen feedback_screen(result="berhasil"):
     add "images/ASSET/FEEDBACK VISUAL/[result].png" xalign 0.5 yalign 0.5 zoom 0.55
     timer 1.5 action Hide("feedback_screen")
 
-screen timer_screen(length=25.0):
+screen timer_screen_c3(length=10.0):
     timer length action Jump("waktu_habis_boss_c3")
     add DynamicDisplayable(countdown, length=length) xalign 0.92 yalign 0.05
 
@@ -242,19 +206,28 @@ screen state_roh_screen(state="tenang"):
     timer 1.5 action Hide("state_roh_screen")
 
 screen kalah_boss_screen():
-    add "images/BG/desa digital + anomali .png" zoom 1.0 at kalah_fadein
+    add "images/BG/chapter 3/bg polos wara bertemu dan melawan sengkuni .png" zoom 1.0 at kalah_fadein
+
     vbox:
         xalign 0.5 yalign 0.45 spacing 50
         at kalah_title_in
+
         text "Kamu Kalah..." size 52 color "#ff4444" xalign 0.5
+
+        text "Sengkuni berhasil mengalahkanmu kali ini." size 24 color "#cccccc" xalign 0.5
+
         hbox:
             xalign 0.5 spacing 60
+
+            ## Restart: kembali ke fase 3 boss fight
             imagebutton:
                 idle  "images/ASSET/KALAH BOSS MENU/button_restart.png"
                 hover "images/ASSET/KALAH BOSS MENU/button_restart.png"
                 at transform:
                     zoom 0.5
                 action Return("restart")
+
+            ## Main Menu: kembali ke main menu game
             imagebutton:
                 idle  "images/ASSET/KALAH BOSS MENU/button_kembali ke menu.png"
                 hover "images/ASSET/KALAH BOSS MENU/button_kembali ke menu.png"
@@ -275,55 +248,74 @@ label chapter3_full:
     $ boss_hp_c3     = 3
 
     ## ── OPENING: Ruangan Kosong ─────────────────────────────
-    scene bg_pembuka with dissolve
-    play music "audio/mixing dan mastering/Chapter 3/(1) OPENING_SCENE__RUANGAN_KOSONG__BUNGA_KAMBOJA_BERMEKARAN.mp3" fadein 2.0
-    play sound "audio/sfx/capter 3/1.suara Empty room ambienceEmpty room ambience.mp3" loop
+    scene bg_black_white with fade
 
+    $ _skipping = False
     nr "Setelah cukup beristirahat, mereka pun melanjutkan perjalanan."
     nr "Mereka perlahan berjalan menuju sebuah ruangan."
+    $ renpy.pause(1.1, hard=True)
+    $ _skipping = True    
 
+    play music "audio/mixing dan mastering/chapter 3/(1) OPENING_SCENE__RUANGAN_KOSONG__BUNGA_KAMBOJA_BERMEKARAN.mp3" fadein 2.0
+    play sound "audio/sfx/chapter 3/1.suara Empty room ambienceEmpty room ambience.mp3" loop
     scene bg_c3_roh_kamboja with fade
+
     k "ruangan ini buntu, dan tidak ada apa apa disini."
-    a "iya kau benar…… hanya ruangan kosong"
+ 
+    a "iya kau benar……{w=0.3} hanya ruangan kosong"
 
     nr "Namun setelah beberapa saat, mereka berdua mengamati seluruh ruangan tersebut."
-    nr "Lalu, melihat beberapa roh roh data kecil."
+    nr "Lalu, melihat beberapa  roh roh data kecil."
 
-    play sound "audio/sfx/capter 3/2.suara Ethereal sparkle.mp3"
+    scene bg_c3_new_kamboja with fade
+    play sound "audio/sfx/chapter 3/2.suara Ethereal sparkle.mp3"
 
-    k "as-leen liat, ada beberapa roh data kecil"
-    a "pengamatan yang sangat luar biasa…. darimana kau mempelajari itu wara?"
+    show k_talk at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
+    k "as-leen liat,{w=0.3} ada beberapa roh data kecil"
+    hide k_talk
+
+    show a_talk at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
+    a "pengamatan yang sangat luar biasa….{w=0.5} darimana kau mempelajari itu wara?"
+    hide a_talk
+
+    show k_talk at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
     k "hanya beberapa kebiasaan yang tidak akan pernah hilang……"
+    hide k_talk
 
     nr "Wara dan As-leen pun menyerap roh-roh data kecil itu."
-    play sound "audio/sfx/capter 3/3.suara Data absorb.mp3"
+    play sound "audio/sfx/chapter 3/3.suara Data absorb.mp3"
     nr "Lalu setelah wara melihat itu semua,"
     nr "ia menyadari bahwa roh-roh tersebut dulunya adalah manusia seperti pada umumnya."
     nr "Namun takdir menutup waktu mereka,"
     nr "pada akhirnya dikenang dan abadi dalam lembaran kertas."
 
-    k "(wara pun memejamkan mata)"
-    k "terima kasih untuk semuanya….."
+    nr "(wara pun memejamkan mata){w=1.0}"
+    show k_smile at Position(xalign=0.5, yalign=0.3) with dissolve
+    k "terima kasih untuk semuanya…..{w=0.5}"
+    hide k_smile
 
     ## ── Bunga Kamboja Mekar ──────────────────────────────────
-    play sound "audio/sfx/capter 3/4.suara Flower bloom magic.mp3"
+    play sound "audio/sfx/chapter 3/4.suara Flower bloom magic.mp3"
 
     nr "Lantai yang mereka pijaki, perlahan mengeluarkan motif bunga kamboja."
     nr "Dan juga wanginya yang khas, lembut, eksotis, dan menenangkan."
     nr "Lalu beberapa bunga pun bermekaran di sekitarnya."
 
-    play sound "audio/sfx/capter 3/5.suara Floating petals sound.mp3"
-
+    show a_talk at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
     a "sungguh indah….."
-    k "benar sekali……..setelah menghirup wangi ini aku menjadi tenang."
+    hide a_talk
+
+    show k_smile at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
+    k "benar sekali……..{w=0.5} setelah menghirup wangi ini aku menjadi tenang."
+    hide k_smile
 
     nr "Rasa penasaran mereka pun tak tertahankan."
+    nr "wara mendekati bunga tersebut, namun saat menyentuh bunga tersebut."
+    nr "ia terkejut ternyata itu bukan bunga biasa melainkan seperti lompatan untuk menuju stage selanjutnya"
 
-    scene bg_black_and_white with fade
-
-    show k_talk at Position(xalign=0.5, yalign=0.3) with dissolve
-    k "ini bukan bunga biasa………ini seperti jalan untuk kita menuju tantangan selanjutnya"
-    hide k_ talk
+    show k_think at Position(xalign=0.5, yalign=0.3), terkejut_kecil with dissolve
+    k "ini bukan bunga biasa………{w=1.0} ini seperti jalan untuk kita menuju tantangan selanjutnya"
+    hide k_think
 
     nr "Lalu wara pun melihat ke atap."
     nr "Disana terdapat jalan untuk menuju stage selanjutnya."
@@ -331,50 +323,65 @@ label chapter3_full:
     nr "Wara melihat bunga kamboja yang ukurannya 3x lebih besar dari yang lainnya."
     nr "Maka ia memilih bunga itu untuk melompat ke atas."
 
-    show k_talk at Position(xalign=0.5, yalign=0.3) with fade
+    show k_talk at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
     k "(menunjuk atap)"
-    k "disana…… disana adalah stage selanjutnya."
+    k "disana……{w=0.3} disana adalah stage selanjutnya."
     k "kita harus menggunakan bunga ini untuk melompat as-leen."
-    a "cepat….kita harus menuju stage selanjutnya"
     hide k_talk
 
-    scene bg_c3_topang_asleen with fade
-    nr "Wara pun mendekati As-leen dan mengangkat tubuhnya dengan bridal style."
-    nr "As-leen terkejut, pipi yang lucu dan imut itu memerah."
+    show a_talk at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
+    a "cepat….{w=0.3} kita harus menuju stage selanjutnya"
+    hide a_talk
 
-    k "siap?.....ayo kita berangkat"
+    scene bg_c3_topang_asleen with fade
+    play music "audio/mixing dan mastering/chapter 3/(2) Kreswara_MEngangkat_Asleen__dialog_Emosional.mp3" fadein 2.0
+    play sound "audio/sfx/chapter 3/9.suara gentle breeze.mp3" loop
+
+    nr "wara pun mendekati as-leen dan mengangkat tubuh indahnya dengan bridal style."
+    nr "as-leen wajah cantiknya terkejut, pipi yang lucu dan imut itu memerah."
+    nr "karena wara mengangkatnya tanpa izinnya."
+    nr "namun, ia tak mempermasalahkan itu. tangan itu terlihat halus dengan jemari panjang yang anggun"
+    nr "dan menawannya itu mengalung indah di leher kreswara."
+
+    k "siap?.....{w=1.5} ayo kita berangkat"
+
     a "aku sudah siap."
 
     nr "Setelah mendengar itu, kreswara tersenyum."
-    play sound "audio/sfx/capter 3/6.suara air swoosh.mp3"
+    play sound "audio/sfx/chapter 3/6.suara air swoosh.mp3"
     nr "Lalu ia mulai melompat ke bunga kamboja itu."
-    play sound "audio/sfx/capter 3/6.suara Magic bounce.mp3"
+    play sound "audio/sfx/chapter 3/6.suara Magic bounce.mp3"
     nr "Ia melompat dari satu bunga ke bunga lainnya."
     nr "As-leen yang berada dalam dekapan wara itu pun mempererat pegangannya."
-    nr "Wara menyadari itu. Lalu ia melihat As-leen dengan tatapan yang dalam ke matanya."
+    nr "Wara menyadari itu."
+    nr "Lalu ia melihat As-leen dengan tatapan yang dalam ke matanya."
 
-    k "gak usah takut…… ada aku disini."
+    k "gak usah takut……{w=0.6} ada aku disini."
 
     ## ── Monolog Wara: Mimpi & Jejak ──────────────────────────
-    stop sound fadeout 1.0
-    play music "audio/mixing dan mastering/Chapter 3/(2) Kreswara_MEngangkat_Asleen__dialog_Emosional.mp3" fadein 2.0
-    play sound "audio/sfx/capter 3/9.suara gentle breeze.mp3" loop
+    scene bg_c3_new_topang_asleen with dissolve
 
     nr "Kreswara menjelaskan perasaan yang ia alami setiap kali menyerap roh-roh yang mereka temui."
     nr "Dari sana, ia menyadari bahwa setiap roh memiliki mimpi masing-masing,"
     nr "tujuan hidupnya sendiri, serta makna tersendiri bagi manusia."
 
-    k "as-leen, kamu tau?"
+    show k_smile at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
+    k "as-leen,{w=0.4} kamu tau?"
     k "saat aku menyerap semua roh roh itu,"
     k "aku merasakan semua mimpi yang roh roh itu miliki."
     k "dan juga setiap mimpinya memiliki artinya masing masing"
+    hide k_smile
 
+    show a_talk at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
     a "kau memang hebat bisa menahan semua rasa itu."
     a "tak banyak yang bisa bertahan wara…."
+    hide a_talk
 
+    show k_talk at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
     k "aku tak tau pasti,"
     k "namun sebagian dari mereka ingin diingat oleh manusia manusia selanjutnya……."
     k "menurutku itu sangat menarik….."
+    hide k_talk
 
     nr "\"sebuah keinginan untuk diingat\" adalah suatu hal yang membuat kreswara terkesan dengan itu."
     nr "Ia mengingat bahwa saat ia di bangku sekolah,"
@@ -383,18 +390,25 @@ label chapter3_full:
     nr "Namun mereka nyata,"
     nr "dan mereka menggambarkan bagaimana kehidupan mereka berjalan."
 
-    a "kreswara?.......apakah kau baik baik saja?"
+    show a_talk at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
+    a "kreswara?.......{w=0.6} apakah kau baik baik saja?"
+    hide a_talk
 
+    show k_think at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
     k "aku hanya sedang berpikir tentang sebuah tujuan hidup yang sedang aku jalani."
-    k "dan apa yang akan aku lakukan setelah selesai mengerjakan ini semua lalu kembali ke dunia."
+    k "dan apa yang akan aku telah selesai mengerjakan ini semua lalu kembali ke dunia."
+    hide k_think
 
     nr "Kreswara tenggelam di dalam bayangannya."
     nr "Ia menyadari, bagaimana seorang pelukis, penulis, penyair,"
     nr "penyanyi hingga orang biasa saja."
     nr "Hanya berlomba-lomba untuk meninggalkan jejak mereka di semua sudut bumi."
     nr "Dan untuk berteriak secara tak langsung ke seluruh penjuru buana"
-    nr "bahwa mereka pernah hidup, mereka pernah berjuang, mereka pernah ada."
+    nr "bahwa mereka pernah hidup,"
+    nr "mereka pernah berjuang,"
+    nr "mereka pernah ada."
 
+    show k_talk at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
     k "jika aku kembali ke dunia sekali lagi."
     k "aku tak berharap semua orang mengingatnya."
     k "atau memperingati itu."
@@ -405,12 +419,15 @@ label chapter3_full:
     k "tangga nada yang tersusun rapih di tiap bait,"
     k "maupun kata kata indah yang digabungkan menjadi satu."
     k "aku ingin memberikan segalanya untuknya."
+    hide k_talk
+
+    scene bg_c3_topang_asleen with fade
 
     nr "AS-LEEN terdiam cukup lama setelah mendengar semua ucapan wara."
     nr "tubuhnya masih berada di dalam dekapan wara saat mereka melompat dari satu bunga kamboja ke bunga lainnya."
     nr "harum bunga yang lembut bercampur dengan angin dingin yang berhembus pelan membuat suasana di sekitar mereka terasa nyaman dan menenangkan."
 
-    play sound "audio/sfx/capter 3/7.suara Gentle heartbeat ambience.mp3"
+    play sound "audio/sfx/chapter 3/7.suara Gentle heartbeat ambience.mp3"
 
     nr "AS-LEEN perlahan menatap wajah wara dari dekat."
     nr "untuk beberapa detik, ia hanya diam seperti sedang mencoba memahami sesuatu yang tidak bisa dijelaskan oleh sistemnya sendiri."
@@ -423,6 +440,8 @@ label chapter3_full:
     nr "tangan kekarnya tetap menopang tubuh AS-LEEN."
     nr "ia merasakan hangat tubuh as-leen, wangi bunga mawar yang muncul dari setiap inci tubuhnya membuat kreswara jatuh semakin dalam."
     nr "mata kreswara menusuk dalam ke pupil mata yang indah seperti sinar bulan yang menerangi malam."
+    nr "wara menelusuri tiap inci wajah cantik as-leen."
+    nr "ia melihat dengan jarak yang tak jauh."
 
     k "AI atau bukan… menurutku itu gak penting lagi sekarang."
 
@@ -439,7 +458,7 @@ label chapter3_full:
     nr "untuk pertama kalinya, ada sesuatu yang terasa aneh di dalam sistemnya."
     nr "sesuatu yang tidak bisa ia jelaskan dengan logika biasa."
 
-    play sound "audio/sfx/capter 3/7.suara Calm romantic synth.mp3"
+    play sound "audio/sfx/chapter 3/7.suara Calm romantic synth.mp3"
 
     k "jadi tenang aja…"
     k "kamu udah jadi seseorang yang bakal terus abadi di dalam seluruh karya yang aku buat."
@@ -449,144 +468,172 @@ label chapter3_full:
     nr "untuk beberapa saat ia bahkan tidak menjawab apa apa."
     nr "entah kenapa, ada sesuatu di dalam sistemnya yang terasa tidak stabil setiap kali mendengar ucapan wara tadi."
 
-    ## ── Mendarat di Lorong ───────────────────────────────────
-    ## [BG KHUSUS] — Tidak tampilkan sprite karakter
-    scene bg_black_and_white with fade
     stop sound fadeout 1.0
+    pause 1.0
+    ## ── Mendarat di Lorong ───────────────────────────────────
+    scene bg_c3_lorong_pintu with fade
     play music "audio/backsound/chapter 3/leberch-suspicious-516657.mp3" fadein 1.5
-    play sound "audio/sfx/capter 3/10.suara stone footsteps.mp3"
+    play sound "audio/sfx/chapter 3/10.suara stone footsteps.mp3"
 
     nr "tak lama kemudian wara akhirnya sampai di lantai batu yang kokoh."
     nr "ia perlahan menurunkan AS-LEEN dengan hati hati sebelum keduanya melihat lorong panjang yang terbentang di depan mereka."
 
-    play sound "audio/sfx/capter 3/10.suara corridor echo.mp3" loop
+    play sound "audio/sfx/chapter 3/10.suara corridor echo.mp3" loop
 
     nr "namun semakin lama mereka berjalan,"
     nr "wara mulai merasa ada yang aneh dengan tempat itu."
-    nr "lorong tersebut terlalu sepi, terlalu aman,"
+    nr "lorong tersebut terlalu sepi,"
+    nr "terlalu aman,"
     nr "bahkan tidak ada jebakan ataupun puzzle seperti biasanya."
     nr "semuanya terasa begitu mudah sampai justru membuat wara semakin curiga."
 
-    scene bg_c3_lorong_pintu with fade
-
+    scene bg_c3_new_lorong_pintu with dissolve
+    show k_think at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
     k "hmm… aku malah jadi curiga sendiri."
     k "masa sejauh ini gak ada apa apa."
+    hide k_think
 
+    show a_normal at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
     a "aku juga merasakan hal yang sama,"
     a "tempat ini terlalu tenang dan nyaman."
+    hide a_normal
 
     nr "mereka akhirnya tetap melanjutkan langkah menyusuri lorong itu dengan hati hati."
     nr "semakin jauh berjalan, cahaya ungu samar mulai terlihat dari ujung ruangan."
     nr "disana berdiri sebuah pintu besar yang sudah terbuka lebar,"
     nr "seolah memang sengaja dibiarkan terbuka untuk menunggu kedatangan mereka."
 
+    show k_think at Position(xalign=0.5, yalign=0.3), bicara_santai with dissolve
     k "hah… aneh banget."
     k "biasanya buat masuk aja susah setengah mati,"
     k "ini malah pintunya udah kebuka duluan."
+    hide k_think
 
     ## ── Jebakan Lorong ──────────────────────────────────────
-    scene bg_black_and_white with fade
     nr "baru beberapa langkah mereka mendekat, tiba tiba…"
 
-    ## [BG KHUSUS] — Tidak tampilkan sprite karakter
-    scene bg_c3_jarum_retak with dissolve
+    scene bg_c3_jarum_retak with fade
     stop sound fadeout 0.3
-    play music "audio/mixing dan mastering/Chapter 3/(3) JEBAKAN JARUM.mp3" fadein 0.5
-    play sound "audio/sfx/capter 3/12.suara wall cracking.mp3"
+    play music "audio/mixing dan mastering/chapter 3/(3) JEBAKAN JARUM.mp3" fadein 0.5
+    play sound "audio/sfx/chapter 3/12.suara wall cracking.mp3"
 
     nr "CRRRAAAKKK"
     nr "seluruh dinding lorong tiba tiba retak."
 
-    play sound "audio/sfx/capter 3/13.suara spike trap.mp3"
+    play sound "audio/sfx/chapter 3/13.suara spike trap.mp3"
     nr "ribuan jarum besar dan tajam langsung melesat keluar dari segala arah seperti hujan pecahan kaca."
 
     k "HEHHH?!"
-    a "wara cepat lari! ini jebakan!!"
 
-    play sound "audio/sfx/capter 3/14.suaraa fast footsteps.mp3"
+    a "wara cepat lari!"
+    a "ini jebakan!!"
+
+    play sound "audio/sfx/chapter 3/14.suaraa fast footsteps.mp3"
     nr "wara langsung menggenggam tangan AS-LEEN lalu berlari sekencang mungkin menuju pintu boss itu."
     nr "sementara di belakang mereka,"
+    play sound "audio/sfx/chapter 3/13.suara Metal slicing air.mp3" loop
     nr "ribuan jarum tajam terus melesat menghancurkan lantai dan dinding di sepanjang lorong."
 
-    ## [BG KHUSUS] — pintu mulai menutup
-    scene bg_c3_pintu_tutup_1 with fade
-
-    play sound "audio/sfx/capter 3/15.suara heavy door rumble.mp3"
+    stop sound fadeout 0.3
+    play sound "audio/sfx/chapter 3/15.suara heavy door rumble.mp3"
     nr "di saat yang sama,"
     nr "pintu besar di depan mereka perlahan mulai tertutup sedikit demi sedikit,"
     nr "seolah sengaja memberi harapan sebelum benar benar mengurung dan menghancurkan mereka seperti daging cincang di dalam jebakan itu."
 
-    play sound "audio/sfx/capter 3/13suara. sharp projectile.mp3"
+    play sound "audio/sfx/chapter 3/13suara. sharp projectile.mp3"
     nr "beberapa serpihan bahkan nyaris mengenai wajah wara."
 
+    play sound "audio/sfx/chapter 3/14.suara heavy breathing.mp3"
     k "HEHHH!! hampir ajaaaa (sambil menghelai nafas)"
-    a "Hati hatiii waraa jarum ini sangat berbahayaa.."
-    k "nah kan bener… aku juga tau dari awal gak mungkin tempat beginian bakal ngelepasin kita segampang itu!"
-    k "(Sambil lari kencang bersama As-Leen)"
 
-    ## [BG KHUSUS] — pintu semakin tertutup
-    scene bg_c3_pintu_tutup_2 with dissolve
+    a "Hati hatiii waraa jarum ini sangat berbahayaa.."
+
+    k "nah kan bener…"
+    k "aku juga tau dari awal gak mungkin tempat beginian bakal ngelepasin kita segampang itu!"
+
 
     nr "pintu besar itu perlahan mulai menutup."
+    play sound "audio/sfx/chapter 3/15.suara castle stone gate1.mp3"
 
-    a "Waraa, lihat pintu itu mulai tertutup"
+    a "Waraa,{w=0.4} lihat pintu itu mulai tertutup"
 
     nr "Melihat itu, wara langsung berlari lebih dahulu menuju pintu besar itu."
-    play sound "audio/sfx/capter 3/14.suaraa fast footsteps.mp3"
+    play sound "audio/sfx/chapter 3/14.suaraa fast footsteps.mp3"
     nr "Ribuan jarum tajam terus mengejar mereka dari belakang dan suara retakan di sepanjang lorong makin keras terdengar."
-    play sound "audio/sfx/capter 3/12.suara earthquake split.mp3"
+    play sound "audio/sfx/chapter 3/12.suara earthquake split.mp3"
     nr "sementara itu pintu besar di depan mereka juga mulai tertutup perlahan sedikit demi sedikit."
-    play sound "audio/sfx/capter 3/15.suara castle stone gate.mp3"
+    play sound "audio/sfx/chapter 3/15.suara castle stone gate.mp3"
 
+    scene bg_c3_pintu_tutup_1 with fade
     nr "saat akhirnya sampai di depan pintu, wara langsung menahan bagian pintu yang hampir tertutup itu menggunakan seluruh tenaga tubuhnya."
+    
+    k "cepet AS-LEEN!{w=0.8} masuk duluan!"
 
-    k "cepet AS-LEEN! masuk duluan!"
-
+    scene bg_c3_pintu_tutup_2 with dissolve
     nr "AS-LEEN langsung masuk ke dalam sementara wara masih berusaha menahan pintu besar itu yang terus menekan tubuhnya."
     nr "setelah memastikan AS-LEEN sudah aman di dalam, wara buru buru masuk sebelum akhirnya pintu itu tertutup keras di belakang mereka."
-
-    play sound "audio/sfx/capter 3/15.suara Massive gear movement.mp3"
-    play sound "audio/sfx/capter 3/terjatuh.mp3"
-    nr "tubuh wara langsung terjatuh dan berguling beberapa kali di lantai keras karena dorongan pintu tadi."
-
-    k "Hufttt hampir aja jadi daging cincang"
-
-    ## ── Munculnya Sengkuni ───────────────────────────────────
-    ## [BG KHUSUS] — Tidak tampilkan sprite karakter
-    scene bg_c3_bertemu_sengkuni with fade
+    play sound "audio/sfx/chapter 3/15.suara Massive gear movement.mp3"
+    
+    play sound "audio/backsound/chapter 3/terjatuh.mp3"
+    scene bg_c3_new_lawan_sengkuni with fade
     stop music fadeout 1.0
-    play music "audio/mixing dan mastering/Chapter 3/1_Boss_Entrance.mp3" fadein 1.5
+    nr "tubuh wara langsung terjatuh dan berguling beberapa kali di lantai keras karena dorongan pintu tadi."
+    
+    play sound "audio/sfx/chapter 3/14.suara heavy breathing.mp3"
+    show k_normal at Position(xalign=0.5, yalign=0.3), napas_berat_repeat with dissolve
+    k "Hufttt hampir aja jadi daging cincang"
+    hide k_normal
+    ## ── Munculnya Sengkuni ───────────────────────────────────
 
     nr "AS-LEEN segera mendekati wara lalu membantunya agar bisa berdiri lagi."
+    play sound "audio/sfx/chapter 3/7.suara soft cloth movement.mp3"
     nr "saat wara mengangkat kepalanya perlahan, ia langsung menyadari kalau ruangan itu jauh lebih aneh dibanding arena sebelumnya."
     nr "suasana di tempat itu terasa tidak nyaman."
     nr "semuanya terlihat palsu, seolah ruangan itu sengaja dibuat untuk mengacaukan pikiran siapa pun yang masuk ke dalamnya."
 
+    $ _skipping = False
     nr "Lalu suara tepuk tangan pelan terdengar dari ujung ruangan."
-
     play sound "audio/backsound/chapter 3/tepuk tangan slow.mp3"
+    $ renpy.pause(5.0, hard=True)
+    $ _skipping = True
 
+    scene bg_c3_bertemu_sengkuni with dissolve
+    play music "audio/mixing dan mastering/chapter 3/boss entrence.mp3" fadein 1.0
+    queue music "audio/mixing dan mastering/chapter 3/boss entrence.mp3"
     sk "wahh… ternyata kalian berhasil masuk juga. Aku kira kalian sudah menjadi daging cincang seperti yang ku bayangkan."
+
     k "jadi semua jebakan tadi ulah kamu?"
 
     sk "(Ketawa kejam)"
-    sk "tentu saja. lucu rasanya melihat orang berpikir mereka sudah hampir menang,"
+    sk "tentu saja.{w=0.7} lucu rasanya melihat orang berpikir mereka sudah hampir menang,"
     sk "padahal sebenarnya mereka cuma sedang berjalan masuk ke jebakan yang sudah disiapkan sejak awal."
 
-    a "wara… hati hati. pola data miliknya tidak stabil."
+    a "wara…{w=0.4} hati hati. pola data miliknya tidak stabil."
     a "kemungkinan besar dia menggunakan jebakan dan manipulasi sebagai pola utama serangannya."
 
     sk "wahh wahh… AI kecil itu cukup pintar juga ternyata."
 
     nr "sengkuni perlahan berdiri dari tempat duduknya."
+    play sound "audio/sfx/chapter 3/12.suara earthquake split.mp3"
     nr "di saat bersamaan, lantai arena mulai mengeluarkan retakan bercahaya ungu."
 
-    play sound "audio/sfx/capter 3/11.suara suspense drone.mp3"
+    pause 3.0
 
-    sk "aku penasaran… seberapa lama manusia seperti dirimu bisa tetap tenang sebelum emosinya memakan dirinya sendiri?"
+    play sound "audio/sfx/chapter 3/11.suara suspense drone.mp3"
+    scene bg_c3_new_lawan_sengkuni with fade
+
+    show sk_talk at Position(xalign=0.5, yalign=0.2), zoom_masuk with dissolve
+    sk "aku penasaran…{w=0.4} seberapa lama manusia seperti dirimu bisa tetap tenang sebelum emosinya memakan dirinya sendiri?"
+    hide sk_talk
+
+    show k_angrytalk at Position(xalign=0.5, yalign=0.3), getar with dissolve
     k "aku gak dateng kesini buat denger omongan kosong kamu."
-    sk "oh ya? tapi wajahmu gampang banget dibaca."
-    sk "sedikit dipancing langsung marah. sedikit ditekan langsung panik. manusia memang lucu ya."
+    hide k_angrytalk
+
+    show sk_talk at Position(xalign=0.5, yalign=0.2) with dissolve
+    sk "oh ya?{w=1.0} tapi wajahmu gampang banget dibaca."
+    sk "sedikit dipancing langsung marah.{w=0.7} sedikit ditekan langsung panik.{w=0.7} manusia memang lucu ya."
+    hide sk_talk
 
 ## ============================================================
 ##  BOSS FIGHT — SENGKUNI
@@ -598,23 +645,26 @@ label boss_sengkuni_start:
     $ fase2_benar_c3   = 0
     $ fase3_benar_c3   = 0
 
-    ## [BG UMUM] — Tampilkan sprite karakter
-    scene bg_black_and_white with fade
+    scene bg_c3_new_lawan_sengkuni with dissolve
     stop music fadeout 0.5
-    play music "audio/mixing dan mastering/Chapter 3/2_Fase_1.mp3" fadein 1.0
+    play music "audio/mixing dan mastering/chapter 3/entrence_boss_cut.mp3" fadein 0.5 fadeout 0.5
 
+    $ _skipping = False
     show screen radar_roh_screen(level=2)
-    pause 1.0
+    $ renpy.pause(2.0, hard=True)
+    $ _skipping = True
 
-    centered "── FASE 1: Kenali Jebakan Data ──"
+    $ _skipping = False
+    nr "── FASE 1: Kenali Jebakan Data ──"
+    $ _skipping = True
 
-    show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
-    a "Wara, dia menyerang dengan data menjebak!"
+    show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
+    a "Wara,{w=0.3} dia menyerang dengan data menjebak!"
     a "Jawab benar setiap soalnya, itu satu-satunya cara menghancurkan pertahanannya!"
     hide a_talk
 
-    show k_angrytalk at Position(xalign=0.5, yalign=0.3) with dissolve
-    k "Baik. Aku tidak akan terpancing."
+    show k_angrytalk at Position(xalign=0.5, yalign=0.3), getar with dissolve
+    k "Baik.{w=0.5} Aku tidak akan terpancing."
     hide k_angrytalk
 
 ## ────────────────────────────────────────────────────────────
@@ -644,7 +694,7 @@ label c3_soal_1:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "UGHHH— 10 dikali 7 itu 70, bukan 17!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Perkalian bukan jawabannya. 10 dikali 7 itu 70, bukan 17. Fokus, Wara!"
             hide a_talk
             jump c3_soal_1_cadangan
@@ -657,7 +707,7 @@ label c3_soal_1:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Pengurangan?! 10 dikurangi 7 itu 3, bukan 17. Salah!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Kurang tepat, Wara. Pengurangan menghasilkan 3, bukan 17. Kumpulkan fokusmu!"
             hide a_talk
             jump c3_soal_1_cadangan
@@ -673,11 +723,10 @@ label c3_soal_1:
             k "PENJUMLAHAN! 10 ditambah 7 sama dengan 17!"
             k "Sekarang RASAKAN INI!"
             hide k_angrytalk
-            play sound "audio/backsound/chapter 3/lordsonny-punch-a-rock-161647.mp3"
-            ## [BG KHUSUS] — sengkuni terkena, tidak tampilkan sprite
-            scene bg_c3_bertemu_sengkuni with dissolve
+            play sound "audio/backsound/chapter 3/Sword, stone-yoyosound.com.mp3"
+            show sk_talk at Position(xalign=0.5, yalign=0.2), getar with dissolve
             sk "GUH?! Tidak mungkin kau tahu…!"
-            scene bg_black_and_white with dissolve
+            hide sk_talk
             show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
             a "Bagus! Serangan pertama mengenai. Dia mulai goyah!"
             hide a_talk
@@ -691,7 +740,7 @@ label c3_soal_1:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Floor division?! 10 dibagi 7 itu 1. Bukan 17!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "// adalah pembagian bulat ke bawah. Hasilnya 1, bukan 17. Kumpulkan fokusmu, Wara!"
             hide a_talk
             jump c3_soal_1_cadangan
@@ -713,7 +762,7 @@ label c3_soal_1_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Nilai 75 tidak >= 85, jadi bukan A!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Perhatikan kondisi pertama: 75 >= 85 itu False. Coba lagi!"
             hide a_talk
             jump c3_soal_1_cadangan
@@ -742,7 +791,7 @@ label c3_soal_1_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "C itu untuk yang tidak memenuhi keduanya. 75 masih masuk elif!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Cek lagi kondisi elif: 75 >= 70 itu benar! Perhatikan baik-baik!"
             hide a_talk
             jump c3_soal_1_cadangan
@@ -755,7 +804,7 @@ label c3_soal_1_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "if-elif hanya menjalankan SATU blok yang pertama kali benar!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "if-elif-else hanya menjalankan satu blok saja, Wara!"
             hide a_talk
             jump c3_soal_1_cadangan
@@ -764,7 +813,7 @@ label c3_soal_1_cadangan:
 ##  SOAL 2 (UTAMA) — Sejarah: Dampak krisis moneter 1997-1998
 ##  SOAL C2 (CADANGAN) — Sejarah: Program KB Orde Baru
 ##
-##  Benar  → lanjut fase2
+##  Benar  → lanjut soal 3 / fase2
 ##  Salah  → masuk C2
 ##  C2 Benar  → lanjut fase2
 ##  C2 Salah  → ulang C2
@@ -790,11 +839,10 @@ label c3_soal_2:
             k "Rupiah anjlok, harga barang pokok melonjak!"
             k "Rakyat yang menderita langsung. Ini tidak boleh dilupakan!"
             hide k_angrytalk
-            play sound "audio/backsound/chapter 3/lordsonny-punch-a-rock-161647.mp3"
-            ## [BG KHUSUS] — sengkuni terkena, tidak tampilkan sprite
-            scene bg_c3_bertemu_sengkuni with dissolve
+            play sound "audio/backsound/chapter 3/Sword, stone-yoyosound.com.mp3"
+            show sk_talk at Position(xalign=0.5, yalign=0.2), getar with dissolve
             sk "NGHH— kau tahu sejarah negaramu sendiri?!"
-            scene bg_black_and_white with dissolve
+            hide sk_talk
             show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
             a "Tepat! Rupiah dari Rp2.500 melonjak jadi Rp16.000 per dolar. Dua serangan sudah mengenai!"
             hide a_talk
@@ -808,7 +856,7 @@ label c3_soal_2:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "SALAH! Memang ada efek itu tapi bukan dampak langsung ke masyarakat umum!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Pikirkan dampak yang paling dirasakan langsung oleh rakyat biasa, Wara. Fokus!"
             hide a_talk
             jump c3_soal_2_cadangan
@@ -821,7 +869,7 @@ label c3_soal_2:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Terbalik! Justru PHK besar-besaran yang terjadi!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Krisis justru membuat banyak perusahaan bangkrut dan PHK besar-besaran! Kumpulkan fokusmu!"
             hide a_talk
             jump c3_soal_2_cadangan
@@ -834,7 +882,7 @@ label c3_soal_2:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Itu bukan dampak langsung ke rakyat! Salah arah!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Pikir dampak yang paling dirasakan rakyat biasa sehari-hari. Kumpulkan fokusmu, Wara!"
             hide a_talk
             jump c3_soal_2_cadangan
@@ -856,7 +904,7 @@ label c3_soal_2_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Salah! Justru sebaliknya, KB untuk mengurangi, bukan menambah!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "KB artinya mengendalikan pertumbuhan. Fokus, Wara!"
             hide a_talk
             jump c3_soal_2_cadangan
@@ -885,7 +933,7 @@ label c3_soal_2_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Itu program Transmigrasi, bukan KB!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "KB dan Transmigrasi itu beda program! Fokus, Wara!"
             hide a_talk
             jump c3_soal_2_cadangan
@@ -898,7 +946,7 @@ label c3_soal_2_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Kebalikannya! KB justru untuk mengurangi angka kelahiran!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Arah programnya terbalik Wara. Baca soal lebih teliti!"
             hide a_talk
             jump c3_soal_2_cadangan
@@ -907,61 +955,73 @@ label c3_soal_2_cadangan:
 
 label boss_sengkuni_fase2:
     stop music fadeout 0.5
-    play music "audio/mixing dan mastering/Chapter 3/3_Fase_2_dan_3.mp3" fadein 1.0
+    play music "audio/mixing dan mastering/chapter 3/fase2.mp3" fadeout 0.5
     hide screen state_roh_screen
 
+    play sound "audio/backsound/chapter 3/liecio-noise-machine-190205.mp3"
     show effect_8 at truecenter with dissolve
-    pause 3.0
+    
+    $ _skipping = False
+    nr "── FASE 2: RAGE STATE — Sengkuni Mengamuk! ──"
+    $ renpy.pause(1.0, hard=True)
+    $ _skipping = True
 
-    ## [BG KHUSUS] — Tidak tampilkan sprite karakter
-    scene bg_c3_sengkuni_hantam with fade
+    scene bg_c3_new_lawan_sengkuni with fade
+    nr "belum sempat wara membalas, tiba tiba puluhan jarum tajam langsung muncul dari lantai arena mengarah ke tubuhnya."
 
-    centered "── FASE 2: RAGE STATE — Sengkuni Mengamuk! ──"
+    play sound "audio/sfx/chapter 3/13.suara spike trap.mp3"
 
-    sk "belum sempat wara membalas, tiba tiba puluhan jarum tajam langsung muncul dari lantai arena mengarah ke tubuhnya."
-
-    play sound "audio/sfx/capter 3/13.suara spike trap.mp3"
-
+    show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
     a "WARA AWASSS!!"
+    hide a_talk
+
+    show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
     k "HAHH?!"
+    hide k_angrytalk
 
     nr "wara langsung menghindar sementara jarum jarum itu menghantam lantai di belakangnya."
     nr "wara langsung menyerang ke arah sengkuni, namun tiba tiba tubuh sengkuni menghilang menjadi serpihan data."
 
-    k "HAHH?! APA APAAN INI???"
+    show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
+    k "HAHH?!{w=1.0} APA APAAN INI???"
+    hide k_angrytalk
 
     play sound "audio/backsound/chapter 3/liecio-noise-machine-190205.mp3"
+    show effect_3 at truecenter with dissolve
+    $ renpy.pause(3.0, hard=True)
+    scene bg_c3_sengkuni_hantam with dissolve
 
     nr "dalam sekejap sengkuni muncul lagi di belakang wara sambil tertawa kecil."
 
     sk "terlalu gampang dibaca."
 
-    play sound "audio/sfx/capter 3/14.suara heavy breathing.mp3"
+    play sound "audio/sfx/chapter 3/14.suara heavy breathing.mp3"
 
     nr "tendangan sengkuni langsung menghantam punggung wara sampai tubuhnya terpental beberapa meter."
 
-    play sound "audio/backsound/chapter 3/lordsonny-punch-a-rock-161647.mp3"
+    play sound "audio/backsound/chapter 3/terjatuh.mp3"
 
+    scene bg_c3_new_lawan_sengkuni with fade
+
+    show k_angrytalk at Position(xalign=0.5, yalign=0.3), getar with dissolve
     k "UGHHH!!"
+    hide k_angrytalk
+
+    show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
     a "WARA!"
+    hide a_talk
 
     nr "wara menahan rasa sakitnya setelah di tendang Sengkuni."
     nr "namun kali ini ia mulai sadar sesuatu."
     nr "Semakin emosinya terpancing, semakin mudah sengkuni membaca gerakannya."
-
-    ## [BG UMUM] — kembali ke bg umum untuk dialog dengan sprite
-    scene bg_black_and_white with fade
-
-    show k_angrytalk at Position(xalign=0.5, yalign=0.3) with dissolve
-    k "Wara perlahan mengatur napas dan emosinya sambil menatap sengkuni dengan kesal."
-    hide k_angrytalk
+    nr "Wara perlahan mengatur napasnya dan emosinya sambil menatap sengkuni sambil kesal."
 
     show sk_talk at Position(xalign=0.5, yalign=0.2) with dissolve
-    sk "nahh… itu dia wajah yang aku suka. makin marah, makin gampang ditebak."
+    sk "nahh…{w=0.5} itu dia wajah yang aku suka. makin marah, makin gampang ditebak."
     hide sk_talk
 
-    show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
-    a "Wara, jangan terpancing! Perhatikan polanya dulu sebelum menyerang!"
+    show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
+    a "Wara,{w=0.3} jangan terpancing! Perhatikan polanya dulu sebelum menyerang!"
     hide a_talk
 
 ## ────────────────────────────────────────────────────────────
@@ -991,7 +1051,7 @@ label c3_soal_3:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "add?! Python tidak punya metode .add() untuk list!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a ".add() itu untuk set, bukan list. Ingat metode yang tepat untuk list, Wara!"
             hide a_talk
             jump c3_soal_3_cadangan
@@ -1004,7 +1064,7 @@ label c3_soal_3:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "insert butuh dua argumen: indeks dan nilai. Tidak bisa seperti itu!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "insert(index, value) perlu dua argumen, bukan satu. Kumpulkan fokusmu, Wara!"
             hide a_talk
             jump c3_soal_3_cadangan
@@ -1020,11 +1080,10 @@ label c3_soal_3:
             k "APPEND! Menambahkan elemen ke akhir list!"
             k "Setelah append, panjang list jadi 4!"
             hide k_angrytalk
-            play sound "audio/backsound/chapter 3/lordsonny-punch-a-rock-161647.mp3"
-            ## [BG KHUSUS] — sengkuni terkena, tidak tampilkan sprite
-            scene bg_c3_sengkuni_hantam with dissolve
+            play sound "audio/backsound/chapter 3/Sword, stone-yoyosound.com.mp3"
+            show sk_talk at Position(xalign=0.5, yalign=0.2), lompat_kaget with dissolve
             sk "GRAHHHH— Tidak mungkin kau tahu itu!"
-            scene bg_black_and_white with dissolve
+            hide sk_talk
             show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
             a "Tepat! .append() menambah elemen ke akhir list. Sengkuni mulai terhuyung!"
             hide a_talk
@@ -1038,7 +1097,7 @@ label c3_soal_3:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k ".push() tidak ada di Python! Bukan itu!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "push bukan metode Python. Ingat metode list yang benar! Kumpulkan fokusmu, Wara!"
             hide a_talk
             jump c3_soal_3_cadangan
@@ -1060,7 +1119,7 @@ label c3_soal_3_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "while berhenti saat n=5 karena 5 <= 4 itu False!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Kondisi n <= 4 tidak terpenuhi saat n=5. Perhatikan batasnya!"
             hide a_talk
             jump c3_soal_3_cadangan
@@ -1077,7 +1136,7 @@ label c3_soal_3_cadangan:
             k "Aku bisa bangkit dari kesalahan, Sengkuni!"
             hide k_angrytalk
             show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
-            a "Bagus! Kumpulkan fokus, Wara!"
+            a "Bagus! tetap fokus, Wara!"
             hide a_talk
             jump c3_soal_4
 
@@ -1089,7 +1148,7 @@ label c3_soal_3_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "n mulai dari 1, bukan 0!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Perhatikan: n = 1 di awal, bukan 0!"
             hide a_talk
             jump c3_soal_3_cadangan
@@ -1102,7 +1161,7 @@ label c3_soal_3_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "n mulai dari 1 dan berhenti di 4, bukan mulai dari 2!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Perhatikan nilai awal n dan kondisi berhentinya!"
             hide a_talk
             jump c3_soal_3_cadangan
@@ -1134,7 +1193,7 @@ label c3_soal_4:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Bukan dibubarkan! TNI tetap ada sebagai kekuatan pertahanan!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Fokus pada perannya, bukan keberadaan TNI-nya. Kumpulkan fokusmu, Wara!"
             hide a_talk
             jump c3_soal_4_cadangan
@@ -1150,11 +1209,10 @@ label c3_soal_4:
             k "Militer kembali ke fungsi pertahanan saja!"
             k "Tidak lagi campur tangan politik! Ini reformasi nyata!"
             hide k_angrytalk
-            play sound "audio/backsound/chapter 3/lordsonny-punch-a-rock-161647.mp3"
-            ## [BG KHUSUS] — sengkuni terkena, tidak tampilkan sprite
-            scene bg_c3_sengkuni_hantam with fade
+            play sound "audio/backsound/chapter 3/Sword, stone-yoyosound.com.mp3"
+            show sk_talk at Position(xalign=0.5, yalign=0.2), getar with dissolve
             sk "NGGHH— kau benar-benar tahu sejarahmu!"
-            scene bg_black_and_white with fade
+            hide sk_talk
             show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
             a "Benar! Dwifungsi memberi militer peran ganda. Penghapusannya kembalikan fokus ke pertahanan. Fase 2 hampir selesai!"
             hide a_talk
@@ -1168,7 +1226,7 @@ label c3_soal_4:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Justru sebaliknya! Militer dijauhkan dari politik, bukan dibiarkan berpolitik!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Tujuan Reformasi justru memisahkan militer dari ranah politik! Kumpulkan fokusmu, Wara!"
             hide a_talk
             jump c3_soal_4_cadangan
@@ -1181,7 +1239,7 @@ label c3_soal_4:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Itu bukan inti dari Dwifungsi ABRI! Salah lagi!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Dwifungsi itu soal peran ganda militer, bukan soal jabatan presiden! Fokus, Wara!"
             hide a_talk
             jump c3_soal_4_cadangan
@@ -1219,7 +1277,7 @@ label c3_soal_4_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Transmigrasi bukan soal memperluas wilayah!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Fokus pada kata 'persebaran penduduk'!"
             hide a_talk
             jump c3_soal_4_cadangan
@@ -1232,7 +1290,7 @@ label c3_soal_4_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Bukan pariwisata, itu tujuan yang terlalu sempit!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Transmigrasi itu soal perpindahan penduduk, Wara. Bukan pariwisata!"
             hide a_talk
             jump c3_soal_4_cadangan
@@ -1245,7 +1303,7 @@ label c3_soal_4_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Industri bukan fokus utama transmigrasi!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Transmigrasi tujuan utamanya pemerataan penduduk, bukan industri!"
             hide a_talk
             jump c3_soal_4_cadangan
@@ -1260,39 +1318,51 @@ label boss_sengkuni_fase3_retry:
     hide screen soal_panel
     hide screen soal_cadangan_panel
 
-    ## [BG KHUSUS] — Tidak tampilkan sprite karakter
-    scene bg_c3_bertemu_sengkuni with fade
+    scene bg_c3_new_lawan_sengkuni with dissolve
 
-    a "Kita masih bisa, Wara. Sengkuni sudah lemah—tinggal fase terakhir!"
+    show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
+    a "Kita masih bisa, Wara.{w=0.4} Sengkuni sudah lemah—tinggal fase terakhir!"
+    hide a_talk
 
 label boss_sengkuni_fase3:
     stop music fadeout 0.5
-    play music "audio/mixing dan mastering/Chapter 3/3_Fase_2_dan_3.mp3" fadein 1.0
+    play music "audio/mixing dan mastering/chapter 3/fase3.mp3" fadein 1.0
     hide screen state_roh_screen
     show screen state_roh_screen("marah")
     pause 1.0
+    
+    $ _skipping = False
+    play sound "audio/backsound/chapter 3/liecio-noise-machine-190205.mp3"
+    show effect_3 at truecenter with dissolve
+    $ renpy.pause(3.0, hard=True)
+    $ _skipping = True
 
-    show effect_3 at truecenter with fade
-    pause 3.0
+    $ _skipping = False
+    nr "── FASE 3: ENRAGED MODE — Chaos Pressure! ──"
+    $ _skipping = True
 
-    ## [BG KHUSUS] — Tidak tampilkan sprite karakter
-    scene bg_c3_wara_serang with fade
+    scene bg_c3_new_lawan_sengkuni with dissolve
 
-    centered "── FASE 3: ENRAGED MODE — Chaos Pressure! ──"
-
-    sk "kali ini wara tidak langsung menyerang."
-    sk "ia memilih diam sambil memperhatikan gerakan sengkuni pelan pelan."
+    nr "kali ini wara tidak langsung menyerang."
+    nr "ia memilih diam sambil memperhatikan gerakan sengkuni pelan pelan."
 
     nr "dan beberapa saat kemudian wara mulai sadar,"
     nr "setiap sengkuni berpindah tempat selalu ada jeda kecil seperti glitch yang muncul sesaat sebelum tubuhnya muncul kembali di tempat lain."
 
+    show k_angry at Position(xalign=0.5, yalign=0.3) with dissolve
     k "(dalam hati)"
-    k "jadi itu caranya… dia bukan benar benar menghilang."
+    k "jadi itu caranya…{w=1.0} dia bukan benar benar menghilang."
     k "dia cuma pindah posisi lewat data"
+    hide k_angry
 
     nr "sengkuni kembali muncul di samping wara lalu menyerang cepat. namun kali ini wara langsung menahan serangannya."
 
     play sound "audio/backsound/chapter 3/Sword, stone-yoyosound.com.mp3"
+    
+    play sound "audio/backsound/chapter 3/liecio-noise-machine-190205.mp3"
+    show effect_3 at truecenter with dissolve
+    $ renpy.pause(3.0, hard=True)
+    scene bg_c3_wara_serang with dissolve
 
     sk "Hahh??!"
 
@@ -1302,11 +1372,15 @@ label boss_sengkuni_fase3:
 
     nr "retakan besar langsung muncul di tubuh sengkuni."
 
-    sk "AGHH tidak mungkin"
-    k "udah selesai main jebak jebakannya?"
+    scene bg_c3_new_lawan_sengkuni with dissolve
 
-    ## [BG UMUM] — kembali ke bg umum untuk dialog soal
-    scene bg_black_and_white with fade
+    show sk_talk at Position(xalign=0.5, yalign=0.2), getar with dissolve
+    sk "AGHH tidak mungkin"
+    hide sk_talk
+
+    show k_angrytalk at Position(xalign=0.5, yalign=0.3), getar with dissolve
+    k "udah selesai main jebak jebakannya?"
+    hide k_angrytalk
 
 ## ────────────────────────────────────────────────────────────
 ##  SOAL 5 (UTAMA) — Python: sum()+len() [TIMER]
@@ -1319,7 +1393,7 @@ label boss_sengkuni_fase3:
 ## ────────────────────────────────────────────────────────────
 
 label c3_soal_5:
-    show screen timer_screen(length=25.0)
+    show screen timer_screen(length=10.0, on_timeout="waktu_habis_boss_c3")
     show screen soal_panel(
         nomor="5",
         tema="Python – Fungsi & List",
@@ -1337,7 +1411,7 @@ label c3_soal_5:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "AUGH— len itu menghitung elemen, ada 4 elemen bukan 3!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Hitung ulang! [10,20,30,40] punya berapa elemen? Fokus, Wara!"
             hide a_talk
             jump c3_soal_5_cadangan
@@ -1355,11 +1429,10 @@ label c3_soal_5:
             k "dan len-nya adalah 4 karena ada 4 elemen!"
             k "SERANG SENGKUNI!!"
             hide k_angrytalk
-            play sound "audio/backsound/chapter 3/lordsonny-punch-a-rock-161647.mp3"
-            ## [BG KHUSUS] — sengkuni terkena
-            scene bg_c3_wara_serang with dissolve
+            play sound "audio/backsound/chapter 3/Sword, stone-yoyosound.com.mp3"
+            show sk_talk at Position(xalign=0.5, yalign=0.2), getar with dissolve
             sk "GRAAAHHHH— Tidak mungkin... tidak... MUNGKIN!"
-            scene bg_black_and_white with dissolve
+            hide sk_talk
             show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
             a "Tepat! Satu pukulan lagi, Wara. Akhiri dia sekarang!"
             hide a_talk
@@ -1374,7 +1447,7 @@ label c3_soal_5:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "40 itu nilai terakhir, bukan jumlah total!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "sum() menjumlahkan semua elemen, bukan mengambil nilai terakhir! Kumpulkan fokusmu, Wara!"
             hide a_talk
             jump c3_soal_5_cadangan
@@ -1388,7 +1461,7 @@ label c3_soal_5:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "10 itu nilai pertama saja! sum() menjumlahkan semuanya!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Jumlahkan semua: 10+20+30+40. Pikirkan baik-baik, Wara!"
             hide a_talk
             jump c3_soal_5_cadangan
@@ -1410,7 +1483,7 @@ label c3_soal_5_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "x=10, tidak memenuhi x > 15! Jadi bukan Besar!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "10 > 15 itu False! Perhatikan kondisi dalam if bersarang!"
             hide a_talk
             jump c3_soal_5_cadangan
@@ -1439,7 +1512,7 @@ label c3_soal_5_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "x=10 memenuhi x>5, jadi tidak masuk else luar!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Perhatikan: kondisi pertama x>5 itu True! Masuk if luar dulu!"
             hide a_talk
             jump c3_soal_5_cadangan
@@ -1452,7 +1525,7 @@ label c3_soal_5_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "if-else hanya menjalankan SATU blok, tidak dua sekaligus!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "if-else pilih salah satu saja, Wara!"
             hide a_talk
             jump c3_soal_5_cadangan
@@ -1468,7 +1541,7 @@ label c3_soal_5_cadangan:
 ## ────────────────────────────────────────────────────────────
 
 label c3_soal_6:
-    show screen timer_screen(length=25.0)
+    show screen timer_screen(length=10.0, on_timeout="waktu_habis_boss_c3")
     show screen soal_panel(
         nomor="6 – TERAKHIR",
         tema="Sejarah – Era Reformasi",
@@ -1486,7 +1559,7 @@ label c3_soal_6:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "SALAH— Liberal itu era 50-an, bukan konteks Dwifungsi ABRI!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Dwifungsi ABRI ada di era Orde Baru. Yang menghapusnya datang setelahnya! Fokus, Wara!"
             hide a_talk
             jump c3_soal_6_cadangan
@@ -1500,7 +1573,7 @@ label c3_soal_6:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Orde Lama?! Bukan— Dwifungsi ABRI belum ada saat itu!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Orde Lama era Soekarno. Dwifungsi itu produk Soeharto, bukan Soekarno! Kumpulkan fokusmu!"
             hide a_talk
             jump c3_soal_6_cadangan
@@ -1514,7 +1587,7 @@ label c3_soal_6:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Orde Baru yang menciptakan Dwifungsi, bukan yang menghapusnya!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "Yang menghapusnya adalah era setelah Orde Baru. Pikirkan baik-baik, Wara!"
             hide a_talk
             jump c3_soal_6_cadangan
@@ -1532,7 +1605,7 @@ label c3_soal_6:
             k "dan memungkinkan pemilu multipartai!"
             k "INI SERANGANKU YANG TERAKHIR UNTUKMU, SENGKUNI!!!"
             hide k_angrytalk
-            play sound "audio/backsound/chapter 3/lordsonny-punch-a-rock-161647.mp3"
+            play sound "audio/backsound/chapter 3/Sword, stone-yoyosound.com.mp3"
             jump boss_sengkuni_menang
 
 label c3_soal_6_cadangan:
@@ -1552,7 +1625,7 @@ label c3_soal_6_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "11 sudah melewati batas 10! range tidak termasuk nilai stop!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "range(start, stop, step) — nilai stop tidak termasuk!"
             hide a_talk
             jump c3_soal_6_cadangan
@@ -1581,7 +1654,7 @@ label c3_soal_6_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "Mulai dari 2, bukan 3!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "start = 2, bukan 3! Perhatikan argumen pertama range!"
             hide a_talk
             jump c3_soal_6_cadangan
@@ -1594,7 +1667,7 @@ label c3_soal_6_cadangan:
             show k_angrytalk at Position(xalign=0.5, yalign=0.3), lompat_kaget with dissolve
             k "step-nya 3, bukan 2! Itu beda range!"
             hide k_angrytalk
-            show a_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+            show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
             a "range(2,10,3) berarti tambah 3 setiap langkah, bukan 2!"
             hide a_talk
             jump c3_soal_6_cadangan
@@ -1607,88 +1680,119 @@ label boss_sengkuni_menang:
     hide screen state_roh_screen
     stop music fadeout 0.5
 
-    ## [BG KHUSUS] — Serangan final, tidak tampilkan sprite
-    scene bg_c3_wara_serang with fade
-    play sound "audio/backsound/chapter 3/nastelbom-intense-453507.mp3"
+    scene bg_c3_wara_serang with dissolve
+    play sound "audio/backsound/chapter 3/Sword, stone-yoyosound.com.mp3"
 
-    k "wara kembali meluncurkan serangan terakhirnya tepat ke inti tubuh sengkuni."
+    nr "wara kembali meluncurkan serangan terakhirnya tepat ke inti tubuh sengkuni."
 
     sk "AGHHHH tidak mungkin"
 
-    show effect_3 at truecenter with fade
-    pause 3.0
+    play sound "audio/backsound/chapter 3/liecio-noise-machine-190205.mp3"
+    show effect_3 at truecenter with dissolve
+    $ renpy.pause(3.0, hard=True)
+    scene bg_c3_sengkuni_kalah with dissolve
 
-    ## [BG KHUSUS] — Sengkuni kalah, tidak tampilkan sprite
-    scene bg_c3_sengkuni_kalah with fade
-
+    play sound "audio/backsound/chapter 3/nastelbom-intense-453507.mp3" fadein 0.5
     nr "tubuh sengkuni langsung hancur menjadi serpihan ungu yang perlahan menghilang dari arena."
-    nr "arena akhirnya kembali sunyi setelah tubuh sengkuni hancur menjadi serpihan data."
+    nr "arena akhirnya kembali sunyi setelah tubuh sengkuni hancur menjadi serpihan ungu yang perlahan menghilang di udara."
+
+
+    k "huhhh,{w=0.6} akhirnya selesai juga…"
+    $ renpy.pause(1.0, hard=True)
 
     stop sound fadeout 1.0
-    play music "audio/mixing dan mastering/Chapter 3/(5) ASLEEN_TERKENA_RACUN__ENDING_DIGENDONG.mp3" fadein 2.0
 
-    k "huhhh, akhirnya selesai juga…"
-
+    scene bg_c3_new_lawan_sengkuni with dissolve
     ## ── Jebakan Terakhir Sengkuni: Racun ─────────────────────
-    ## [BG KHUSUS] — As-leen terkena racun, tidak tampilkan sprite
-    scene bg_c3_asleen_racun with fade
-
     nr "baru saja mereka ingin melanjutkan perjalanan, tiba tiba terdengar suara kecil dari dinding tepat di depan wara."
+    play sound "audio/sfx/chapter 3/13suara. sharp projectile.mp3"
+    pause 1.0
     nr "Dalam sekejap, sebuah jarum panjang langsung melesat cepat ke arah tubuh wara."
     nr "di ujung jarum itu terdapat cairan hitam pekat yang bergerak aneh seperti racun hidup."
 
-    play sound "audio/sfx/capter 3/13.suara Metal slicing air.mp3"
+    play sound "audio/sfx/chapter 3/13.suara Metal slicing air.mp3"
 
+    show a_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
     a "WARA!!!"
+    hide a_talk
 
     nr "tanpa pikir panjang AS-LEEN langsung menghadang jarum itu dengan tubuhnya sendiri."
 
-    play sound "audio/sfx/capter 3/14.suara heavy breathing.mp3"
-
+    show k_angrytalk at Position(xalign=0.5, yalign=0.3), getar with dissolve
     k "AS-LEEN!!"
+    hide k_angrytalk
 
+    pause 1.0
+
+    scene bg_c3_asleen_racun with dissolve
+    play music "audio/mixing dan mastering/chapter 3/(5) ASLEEN_TERKENA_RACUN__ENDING_DIGENDONG.mp3" fadein 0.5
+    play sound "audio/sfx/chapter 3/14.suara heavy breathing.mp3"
     nr "jarum itu menancap di lengan AS-LEEN."
     nr "cairan hitamnya langsung menyebar pelan seperti glitch gelap di tubuhnya."
     nr "cahaya di tubuh AS-LEEN mulai berkedip tidak stabil."
     nr "wara langsung menahan tubuh AS-LEEN sebelum jatuh."
 
+    scene bg_c3_new_asleen_racun with dissolve
+
+    show k_angrytalk at Position(xalign=0.5, yalign=0.3), getar with dissolve
     k "AS-LEEN?!"
     k "jadi ini jebakan terakhir si sengkuni…"
+    hide k_angrytalk
 
+    show a_poisoned_talk at Position(xalign=0.5, yalign=0.3), getar with dissolve
+    play sound "audio/sfx/chapter 3/14.suara heavy breathing.mp3"
     a "iyaa waraa, sepertinya cairan itu adalah corrupt poison."
     a "jika menyebar terlalu jauh, data dalam tubuhku bisa rusak sedikit demi sedikit"
+    hide a_poisoned_talk
+    stop sound
 
     nr "wara langsung melihat glitch hitam yang perlahan bergerak di lengan AS-LEEN."
     nr "wajahnya mulai terlihat khawatir."
 
+    show k_think at Position(xalign=0.5, yalign=0.3), getar with dissolve
     k "kalau data kamu rusak… berarti…"
+    hide k_think
 
+    play sound "audio/sfx/chapter 3/14.suara heavy breathing.mp3"
+    show a_poisoned_talk at Position(xalign=0.5, yalign=0.3) with dissolve
     a "kemungkinan terburuknya… kamu tidak akan bisa melihatku lagi."
+    hide a_poisoned_talk
+    stop sound
 
     nr "untuk sesaat wara langsung terdiam."
 
+    show k_talk at Position(xalign=0.5, yalign=0.3) with dissolve
     k "…terus gimana cara ngobatinnya? pasti masih ada cara kan?"
+    hide k_talk
 
     nr "AS-LEEN memejamkan matanya beberapa detik seperti membaca sesuatu dari sistemnya sendiri."
 
     play sound "audio/backsound/chapter 3/ai scanning.mp3"
+    pause 2.0
 
+    show a_poisoned_talk at Position(xalign=0.5, yalign=0.3) with dissolve
     a "masih ada cara menetralkannya."
     a "ada bunga anggrek data di area berikutnya… bunga itu bisa menghentikan corrupt poison ini."
+    hide a_poisoned_talk
 
-    k "yaudah, kita cari sekarang."
+    show k_normal at Position(xalign=0.5, yalign=0.3), getar with dissolve
+    k "yaudah,{w=0.3} kita cari sekarang."
+    hide k_normal
 
     nr "AS-LEEN mencoba berjalan sendiri, namun tubuhnya sedikit goyah."
     nr "wara langsung membalikkan tubuhnya lalu jongkok di depan AS-LEEN."
 
-    k "udah, sini naik aja."
+    show k_talk at Position(xalign=0.5, yalign=0.3) with dissolve
+    k "udah,{w=0.3} sini naik aja."
     k "aku gak mau kondisi kamu makin parah gara gara dipaksa jalan sendiri."
+    hide k_talk
 
+    show a_poisoned_talk at Position(xalign=0.5, yalign=0.3) with dissolve
     a "baiklah."
+    hide a_poisoned_talk
 
-    ## [BG KHUSUS] — wara gendong as-leen, tidak tampilkan sprite
-    scene bg_c3_gendong with fade
-    play sound "audio/sfx/capter 3/7.suara soft cloth movement.mp3"
+    scene bg_c3_gendong with dissolve
+    play sound "audio/sfx/chapter 3/7.suara soft cloth movement.mp3"
 
     nr "wara langsung menggendong AS-LEEN di punggungnya lalu mengikat tubuhnya menggunakan kain panjang agar tetap aman selama perjalanan."
     nr "setelah itu wara kembali melangkah masuk ke lorong berikutnya sambil membawa AS-LEEN di punggungnya,"
@@ -1718,23 +1822,15 @@ label waktu_habis_boss_c3:
 label chapter3_ending:
     stop music fadeout 1.5
     stop sound fadeout 1.0
-
-    ## [BG UMUM] — Ending, bisa tampilkan sprite
-    scene bg_black_and_white with fade
+    scene bg_c3_gendong with dissolve
     play music "audio/backsound/chapter 3/paulyudin-romantic-dreams-155789.mp3" fadein 2.0
 
-    centered "── CHAPTER 3 SELESAI ──"
-    centered "\"Jebakan di Balik Ketenangan\""
+    nr "── CHAPTER 3 SELESAI ──"
+    nr "\"Jebakan di Balik Ketenangan\""
 
-    show k_talk at Position(xalign=0.5, yalign=0.3) with fade
-    k "AS-LEEN terluka. Perjalanan ini semakin berat…"
-    k "tapi aku tidak akan berhenti."
-    k "Aku akan menemukan bunga anggrek itu dan menyelamatkannya."
-    hide k_talk
-
-    centered "AS-LEEN terluka. Perjalanan Kreswara semakin berat."
-    centered "Boss berikutnya: Duryodana — Penguasa Terakhir Dunia Hybrid."
-    centered "Sampai jumpa di Chapter 4: Master Sejati."
+    nr "AS-LEEN terluka. Perjalanan Kreswara semakin berat."
+    nr "Boss berikutnya: Duryodana — Penguasa Terakhir Dunia Hybrid."
+    nr "Sampai jumpa di Chapter 4: Master Sejati."
 
     pause 1.5
     stop music fadeout 2.0

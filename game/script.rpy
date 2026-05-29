@@ -55,10 +55,13 @@ label chapter_2:
 ################################################################################
 
 label chapter_3:
-
-    scene bg_dimensi_lain with fade
-    "Chapter 3 - Rahasia Kuil"
-
+    
+    $ _skipping = False
+    play music "audio/backsound/chapter 3/delosound-emotional-violin-strings-453280.mp3"
+    scene bg_panggung_dimensi_lain with fade
+    "Chapter 3 - Rahasia Kuil" with dissolve
+    $ renpy.pause(1.0, hard=True)
+    $ _skipping = True
     jump chapter3_full
 
 

@@ -542,6 +542,38 @@ label scene_kamar:
     k "(Senyum tipis) Baiklah... waktunya game dimulai."
     hide k_smile
 
+## ── Screen khusus Chapter 1 ─────────────────────────────────
+screen timer_screen_c1(length=25.0):
+    timer length action Jump("waktu_habis_boss")
+    add DynamicDisplayable(countdown, length=length) xalign 0.92 yalign 0.05
+
+screen kalah_boss_screen_c1():
+    add "images/BG/desa digital + anomali .png" zoom 1.0 at kalah_fadein
+
+    vbox:
+        xalign 0.5 yalign 0.45 spacing 50
+        at kalah_title_in
+
+        text "Kamu Kalah..." size 52 color "#ff4444" xalign 0.5
+        text "Buta Cakil berhasil mengalahkanmu kali ini." size 24 color "#cccccc" xalign 0.5
+
+        hbox:
+            xalign 0.5 spacing 60
+
+            imagebutton:
+                idle  "images/ASSET/KALAH BOSS MENU/button_restart.png"
+                hover "images/ASSET/KALAH BOSS MENU/button_restart.png"
+                at transform:
+                    zoom 0.5
+                action Return("restart")
+
+            imagebutton:
+                idle  "images/ASSET/KALAH BOSS MENU/button_kembali ke menu.png"
+                hover "images/ASSET/KALAH BOSS MENU/button_kembali ke menu.png"
+                at transform:
+                    zoom 0.5
+                action Return("menu")
+
 label boss_buta_cakil_start:
     play music "audio/backsound/Chapter 1/BOSSSSSS.mp3" fadein 1.0
     $ boss_hp       = 3
@@ -615,7 +647,7 @@ label soal_1:
 
     menu:
         "<class 'int'>":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -648,7 +680,7 @@ label soal_1:
             hide a_talk
 
         "<class 'str'>":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -663,7 +695,7 @@ label soal_1:
             jump cadangan_1
 
         "<class 'bool'>":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -687,7 +719,7 @@ label soal_2:
 
     menu:
         "Konstitusi RIS":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -701,7 +733,7 @@ label soal_2:
             jump cadangan_2
 
         "UUDS 1950":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -716,7 +748,7 @@ label soal_2:
             jump cadangan_2
 
         "Piagam Jakarta":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -765,7 +797,7 @@ label soal_3:
 
     menu:
         "3":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -799,7 +831,7 @@ label soal_3:
             hide a_talk
 
         "0":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -814,7 +846,7 @@ label soal_3:
             jump cadangan_3
 
         "3.33":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -875,7 +907,7 @@ label soal_4:
 
     menu:
         "Jakarta, Indonesia":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -890,7 +922,7 @@ label soal_4:
             jump cadangan_4
 
         "New Delhi, India":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -905,7 +937,7 @@ label soal_4:
             jump cadangan_4
 
         "Bandung, Indonesia":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             $ fase2_benar += 1
             $ quiz_score  += 1
@@ -926,7 +958,7 @@ label soal_4:
             hide a_talk
 
         "Kuala Lumpur, Malaysia":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -951,7 +983,7 @@ label soal_5:
 
     menu:
         "integer":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -966,7 +998,7 @@ label soal_5:
             jump cadangan_5
 
         "float":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -981,7 +1013,7 @@ label soal_5:
             jump cadangan_5
 
         "boolean":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -996,7 +1028,7 @@ label soal_5:
             jump cadangan_5
 
         "string":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             $ fase2_benar += 1
             $ quiz_score  += 1
@@ -1026,7 +1058,7 @@ label soal_5:
 
 label boss_buta_cakil_fase3_retry:
     $ fase3_benar   = 0
-    hide screen timer_screen
+    hide screen timer_screen_c1
     hide screen radar_roh_screen
     hide screen state_roh_screen
     hide screen soal_panel 
@@ -1069,7 +1101,7 @@ label boss_buta_cakil_fase3:
 
 
 label soal_6:
-    show screen timer_screen(length=25.0)
+    show screen timer_screen_c1(length=25.0)
     show screen soal_panel(
         nomor="6",
         tema="Sejarah Politik Konfrontasi",
@@ -1079,7 +1111,7 @@ label soal_6:
 
     menu:
         "Amerika Serikat":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -1093,7 +1125,7 @@ label soal_6:
             jump cadangan_6
 
         "Belanda":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -1107,7 +1139,7 @@ label soal_6:
             jump cadangan_6
 
         "Uni Soviet":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -1121,7 +1153,7 @@ label soal_6:
             jump cadangan_6
 
         "Malaysia":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             $ fase3_benar += 1
             $ quiz_score  += 1
@@ -1142,7 +1174,7 @@ label soal_6:
 
 
 label soal_7:
-    show screen timer_screen(length=25.0)
+    show screen timer_screen_c1(length=25.0)
     show screen soal_panel(
         nomor="7 – TERAKHIR",
         tema="Python – Konversi Tipe",
@@ -1152,7 +1184,7 @@ label soal_7:
 
     menu:
         "'10' dan <class 'str'>":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -1166,7 +1198,7 @@ label soal_7:
             jump cadangan_7
 
         "10 dan <class 'int'>":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             $ fase3_benar += 1
             $ quiz_score  += 1
@@ -1181,7 +1213,7 @@ label soal_7:
             jump boss_buta_cakil_menang
 
         "10.0 dan <class 'float'>":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -1195,7 +1227,7 @@ label soal_7:
             jump cadangan_7
 
         "Error: tidak bisa mengonversi":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -1210,7 +1242,7 @@ label soal_7:
 
 label boss_buta_cakil_menang:
     hide screen radar_roh_screen
-    hide screen timer_screen
+    hide screen timer_screen_c1
     stop music fadeout 0.5
 
     scene bg_menang with dissolve
@@ -1272,13 +1304,13 @@ label boss_buta_cakil_menang:
 
 
 label waktu_habis_boss:
-    hide screen timer_screen
+    hide screen timer_screen_c1
     hide screen radar_roh_screen
     hide screen state_roh_screen
     hide screen soal_panel
     $ renpy.block_rollback()
     
-    call screen kalah_boss_screen()
+    call screen kalah_boss_screen_c1()
 
     if _return == "restart":
         jump boss_buta_cakil_fase3_retry
@@ -1625,7 +1657,7 @@ label cadangan_5:
             jump cadangan_5
 
 label cadangan_6:
-    show screen timer_screen(length=25.0)
+    show screen timer_screen_c1(length=25.0)
     show screen soal_panel(
         nomor="6C",
         tema="Sejarah – Orde Lama",
@@ -1635,7 +1667,7 @@ label cadangan_6:
 
     menu:
         "Ekonomi liberal dengan pasar bebas":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -1649,7 +1681,7 @@ label cadangan_6:
             jump cadangan_6
 
         "Ekonomi kapitalis pro investasi asing":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -1663,7 +1695,7 @@ label cadangan_6:
             jump cadangan_6
 
         "Ekonomi terpimpin dengan peran besar negara":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             $ fase3_benar += 1
             $ quiz_score  += 1
@@ -1679,7 +1711,7 @@ label cadangan_6:
             jump soal_7
 
         "Ekonomi campuran dengan koperasi":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -1693,7 +1725,7 @@ label cadangan_6:
             jump cadangan_6
 
 label cadangan_7:
-    show screen timer_screen(length=25.0)
+    show screen timer_screen_c1(length=25.0)
     show screen soal_panel(
         nomor="7C",
         tema="Python – Operator Gabungan",
@@ -1703,7 +1735,7 @@ label cadangan_7:
 
     menu:
         "10":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -1717,7 +1749,7 @@ label cadangan_7:
             jump cadangan_7
 
         "13":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
@@ -1731,7 +1763,7 @@ label cadangan_7:
             jump cadangan_7
 
         "16":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             $ fase3_benar += 1
             $ quiz_score  += 1
@@ -1751,7 +1783,7 @@ label cadangan_7:
             jump chapter1_ending
 
         "11":
-            hide screen timer_screen
+            hide screen timer_screen_c1
             hide screen soal_panel
             show screen feedback_screen("salah")
             pause 1.6
